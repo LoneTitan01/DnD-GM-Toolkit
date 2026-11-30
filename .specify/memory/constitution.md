@@ -71,8 +71,10 @@ players can open developer tools.
 
 - A confirmed save MUST survive a reload, a browser or app crash, and a restart.
 - Failed saves MUST be reported to the user and MUST NOT be presented as successful.
-- Destructive actions MUST be undoable or recoverable; bulk or permanent deletion MUST also be
-  confirmed.
+- Destructive actions MUST be undoable or recoverable, except permanent erasure. Bulk deletion and
+  permanent erasure MUST be confirmed.
+- Data MUST NOT be permanently erased unless the user confirmed that erasure after being offered a
+  backup, or was told beforehand when it would happen and how to prevent it.
 - DMs MUST be able to export all of their data in a documented format and import it again without
   loss.
 - Stored data MUST carry a schema version. Every schema change MUST ship with a migration tested
@@ -89,7 +91,6 @@ players can open developer tools.
 - Sync MUST NOT silently discard an edit. Conflicts MUST be merged without loss or shown to the DM
   with both versions kept.
 - The current sync state (synced, pending, offline or failed) MUST be visible to the DM.
-- Sync MUST behave the same with the default database and with one the DM supplies.
 
 **Rationale**: Games are played in basements, shops and conventions, where the network is
 unreliable and a session cannot stop for it.
@@ -98,8 +99,6 @@ unreliable and a session cannot stop for it.
 
 - Secrets and database credentials MUST NOT appear in the repository, its history, logs, exports
   or any published build. All code served by GitHub Pages MUST be treated as public.
-- Connection details a DM supplies MUST stay on that DM's devices and MUST NOT be sent to any
-  service other than the database they identify.
 - All input from users, players, imports and sync MUST be validated and safely rendered.
 - Shipped game content MUST be openly licensed (for example, the SRD) with its required
   attribution. All other content MUST be supplied by the user and MUST NOT be redistributed by
@@ -188,4 +187,4 @@ Anyone reporting test results MUST state what was run and what was not.
   removal condition, recorded in the plan. NON-NEGOTIABLE principles permit no exceptions and can
   be changed only by amendment.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 2.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29

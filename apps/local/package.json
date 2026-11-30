@@ -1,0 +1,7 @@
+{
+  "name": "@gmtk/local",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@gmtk/core": "workspace:*" }
+}

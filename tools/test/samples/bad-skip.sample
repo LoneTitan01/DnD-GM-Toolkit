@@ -1,0 +1,14 @@
+test.skip('a', async () => {});
+test.fixme('b', async () => {});
+test.only('c', async () => {});
+test.describe.skip('d', () => {});
+test.describe.only('e', () => {});
+test.describe.parallel.only('f', () => {});
+it.skip('g', () => {});
+it.only('h', () => {});
+it.todo('i');
+xit('j', () => {});
+xdescribe('k', () => {});
+describe.skipIf(true)('l', () => {});
+test.fail('m', async () => {});
+test('n', async () => { test.skip(true, 'not here'); });

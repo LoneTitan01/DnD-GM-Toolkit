@@ -1,0 +1,3 @@
+{"suites":[{"title":"a.spec.ts","specs":[{"title":"US1-01","tests":[
+  {"expectedStatus":"passed","status":"unexpected","results":[{"status":"failed","retry":0}]}]}]}],
+ "errors":[],"stats":{"expected":0,"skipped":0,"unexpected":1,"flaky":0}}

@@ -1,0 +1,41 @@
+{
+  "name": "gm-toolkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GM Toolkit workspace root. Packages live in apps/ and packages/.",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.16"
+  },
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "lint": "eslint . && node tools/check-css-tokens.mjs",
+    "typecheck": "tsc -b",
+    "test": "vitest run --reporter=default --reporter=json --outputFile.json=test-results/vitest.json",
+    "test:e2e": "node tools/run-e2e.mjs",
+    "check:no-skips": "node tools/check-no-skips.mjs --reports test-results/vitest.json test-results/e2e/pass1/report.json test-results/e2e/pass2/report.json",
+    "check:no-skips:source": "node tools/check-no-skips.mjs",
+    "audit:high": "node tools/run-pnpm.mjs audit --audit-level high",
+    "build": "node tools/run-pnpm.mjs --filter @gmtk/web run build",
+    "dev:web": "node tools/run-pnpm.mjs --filter @gmtk/web run dev",
+    "dev": "node tools/not-implemented.mjs dev T120 \"(app, service, temporary database and email inbox; use dev:web for the app alone, or build and start in apps/service for the service alone)\"",
+    "build:local": "node tools/not-implemented.mjs build:local T035",
+    "srd:check": "node tools/not-implemented.mjs srd:check T058",
+    "check:deployed": "node tools/check-deployed.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "fast-check": "4.11.0",
+    "globals": "17.14.0",
+    "mongodb-memory-server": "11.4.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

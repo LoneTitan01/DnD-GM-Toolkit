@@ -1,0 +1,4 @@
+export default { retries: 2 };
+export const other = { retry: 3 };
+test.describe.configure({ retries: 1 });
+const run = 'playwright test --retries=2';

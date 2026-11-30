@@ -1,0 +1,4 @@
+.a { color: #ff0000; }
+.b { background: rgb(0 0 0 / 50%); }
+.c { border-color: red; }
+.d { --brand: #123456; }

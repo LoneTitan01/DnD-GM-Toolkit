@@ -1,0 +1,4 @@
+test('US1-01 something @windows-only', async () => {});
+test.describe('group @slow', () => {});
+test('US1-02 other', { tag: ['@steps', '@flaky'] }, async () => {});
+test('US1-03 single', { tag: '@mystery' }, async () => {});

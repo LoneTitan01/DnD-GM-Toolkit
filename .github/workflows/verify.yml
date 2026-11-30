@@ -1,0 +1,80 @@
+name: verify
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+# A newer run of the same branch or pull request replaces an older one.
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # `verify` runs lint, types, unit and integration tests, the build, end-to-end tests for the target, the no-skip
+  # check and the dependency audit. It needs no secrets.
+  verify:
+    name: verify (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: pages
+            os: ubuntu-latest
+          - target: local
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      GMTK_VERIFY_TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable Corepack
+        run: corepack enable pnpm
+
+      - name: Find the pnpm store
+        id: pnpm-store
+        shell: bash
+        run: echo "path=$(corepack pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+
+      # Edge comes with the Windows runner. On Ubuntu, Playwright installs it with the system packages the browsers need.
+      - name: Install Playwright browsers (pages, Ubuntu)
+        if: matrix.target == 'pages'
+        run: corepack pnpm exec playwright install --with-deps chromium firefox webkit msedge
+
+      - name: Install Playwright browsers (local, Windows)
+        if: matrix.target == 'local'
+        run: corepack pnpm exec playwright install chromium firefox
+
+      - name: Verify
+        run: corepack pnpm verify
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.target }}
+          path: |
+            test-results/vitest.json
+            test-results/e2e/*/report.json
+            test-results/e2e/*/html
+          if-no-files-found: ignore
+          retention-days: 7

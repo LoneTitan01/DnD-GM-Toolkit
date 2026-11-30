@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output. Anchor a rule to the root wherever a source folder has the same name
+# (tools/release/ holds source and must stay tracked, so release output is /release/ only).
+/release/
+/out/
+dist/
+dist-local/
+.tsbuild/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# Logs and secrets
+*.log
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+Thumbs.db

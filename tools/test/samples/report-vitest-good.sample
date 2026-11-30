@@ -1,0 +1,3 @@
+{"numTotalTests":2,"numPassedTests":2,"numFailedTests":0,"numPendingTests":0,"numTodoTests":0,"success":true,
+ "testResults":[{"name":"a.test.ts","status":"passed","assertionResults":[
+   {"fullName":"a one","status":"passed"},{"fullName":"a two","status":"passed"}]}]}

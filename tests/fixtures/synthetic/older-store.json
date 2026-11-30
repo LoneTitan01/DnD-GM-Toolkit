@@ -1,0 +1,27 @@
+{
+  "dataVersion": 0,
+  "records": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000a1",
+      "type": "syntheticNote",
+      "schema": 1,
+      "campaignId": "00000000-0000-4000-8000-0000000000c1",
+      "createdAt": "2026-01-01T09:00:00.000Z",
+      "updatedAt": "2026-01-02T09:00:00.000Z",
+      "deletedAt": null,
+      "versions": {},
+      "label": "Bring a lantern"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000a2",
+      "type": "syntheticNote",
+      "schema": 1,
+      "campaignId": "00000000-0000-4000-8000-0000000000c1",
+      "createdAt": "2026-01-03T09:00:00.000Z",
+      "updatedAt": "2026-01-03T09:00:00.000Z",
+      "deletedAt": "2026-02-01T09:00:00.000Z",
+      "versions": { "label": 4 },
+      "label": "Trashed note"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.tools.json" },
+    { "path": "./packages/core" },
+    { "path": "./packages/ui" },
+    { "path": "./packages/storage" },
+    { "path": "./packages/srd-data" },
+    { "path": "./apps/web" },
+    { "path": "./apps/local" },
+    { "path": "./apps/service" }
+  ]
+}

@@ -1,0 +1,13 @@
+/* color: #fff in a comment is ignored */
+.card {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-3);
+  padding: var(--space-2) var(--space-4);
+  margin: 0 auto;
+  gap: calc(var(--space-2) * 2);
+  width: 320px;
+  box-shadow: none;
+}
+a:hover { color: var(--color-link); }

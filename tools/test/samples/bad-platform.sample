@@ -1,0 +1,8 @@
+import os from 'node:os';
+test('US1-01 only on windows', async ({ browserName, isMobile }) => {
+  if (process.platform !== 'win32') return;
+  if (os.platform() === 'linux') return;
+  if (browserName === 'webkit') return;
+  if (test.info().project.name === 'local-edge') return;
+  if (navigator.userAgent.includes('Firefox')) return;
+});

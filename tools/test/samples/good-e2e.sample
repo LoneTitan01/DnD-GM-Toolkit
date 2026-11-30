@@ -1,0 +1,16 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('US4 tracker', () => {
+  test('US4-01 starts a combat', { tag: ['@steps', '@keyboard'] }, async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading')).toBeVisible();
+  });
+
+  test('US4-07 survives a relaunch @desktop @kill-relaunch', async () => {});
+  test('US4-08 shows the service worker @web @service-worker', async () => {});
+  test('US4-09 drags a row @pointer', async () => {});
+  test('US4-10 stays fast @perf', async () => {});
+  // test.skip in a comment does not count
+  const mail = 'person@example.com';
+  retries: 0;
+});

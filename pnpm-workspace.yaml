@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Dependency build scripts are blocked unless listed here.
+# esbuild: runs its binary check. mongodb-memory-server: its postinstall would download a MongoDB build;
+# that happens on first use in the integration tests instead.
+allowBuilds:
+  esbuild: true
+  mongodb-memory-server: false
